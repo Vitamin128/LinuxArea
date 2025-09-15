@@ -1,6 +1,7 @@
 #include<iostream>
 #include<memory>
 #include"udpserver.hpp"
+#include"Dict.hpp"
 using namespace std;
 
 string defaulthandler(const string& msg)
@@ -20,7 +21,14 @@ int main(int argc,char* argv[])
 
     Enable_Console_Log_Strategy();
 
-    unique_ptr<UdpServer> udpserver = make_unique<UdpServer>(port,defaulthandler);
+    Dict dict;
+    dict.LoadDict();
+    
+    unique_ptr<UdpServer> udpserver = make_unique<UdpServer>
+    (port,[&dict](const string& word,InetAddr &client)->string
+    {
+        return dict.Translate(word,client);
+    });
     udpserver->Init();
     udpserver->Start();
     return 0;

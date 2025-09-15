@@ -8,10 +8,11 @@
 #include<netinet/in.h>
 #include<unistd.h>
 #include<arpa/inet.h>
+#include"InetAddr.hpp"
 using namespace std;
 using namespace LogModule;
 
-using func_t = function<string(const string&)>;
+using func_t = function<string (const string& ,InetAddr &)>;
 
 const int default_fd=-1;
 
@@ -55,14 +56,16 @@ public:
             char buffer[1024];
             struct sockaddr_in peer;
             socklen_t len = sizeof(peer);
-            ssize_t s = recvfrom(_sock,buffer,sizeof(buffer),0,(struct sockaddr*)&peer,&len);
+            ssize_t s = recvfrom(_sock,buffer,sizeof(buffer)-1,0,(struct sockaddr*)&peer,&len);
             cout<<buffer<<endl;
             if(s>0)
             {
-                int peer_port = ntohs(peer.sin_port);
-                string peer_ip = inet_ntoa(peer.sin_addr);
+                InetAddr client(peer);
+                // int peer_port = ntohs(peer.sin_port);
+                // string peer_ip = inet_ntoa(peer.sin_addr);
                 buffer[s] = 0;
-                string result = _func(string(buffer));
+                string result= _func(buffer,client);
+                // string result = _func(string(buffer));
                 sendto(_sock,result.c_str(),result.size(),0,(struct sockaddr*)&peer,len);
             }
         }
