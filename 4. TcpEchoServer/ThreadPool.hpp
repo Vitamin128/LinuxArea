@@ -17,7 +17,7 @@ namespace ThreadPoolModule
     using namespace CondModule;
     using namespace MutexModule;
 
-    static const int gnum = 5;
+    static const int gnum = 15;
     template <typename T>
     class ThreadPool
     {
@@ -55,7 +55,7 @@ namespace ThreadPoolModule
             for (auto &thread : _threads)
             {
                 thread.Start();
-                LOG(LogLevel::INFO) << "start new thread success: " << thread.Name();
+                // LOG(LogLevel::INFO) << "start new thread success: " << thread.Name();
             }
         }
 
