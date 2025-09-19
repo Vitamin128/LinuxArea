@@ -35,7 +35,7 @@ public:
         memset(&_addr,0,sizeof(_addr));
         _addr.sin_addr.s_addr=INADDR_ANY;
         _addr.sin_family=AF_INET;
-        _addr.sin_port=_port;
+        _addr.sin_port=htons(_port); 
     }
     uint16_t Port() {return _port;}
     std::string Ip() {return _ip;}
@@ -44,7 +44,7 @@ public:
     {
         return CONV(_addr);
     }
-    socklen_t NeAddsize()
+    socklen_t NeAddrLen()
     {
         return sizeof(_addr);   
     }
