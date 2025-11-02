@@ -11,11 +11,11 @@ class InetAddr
     {
         SetAddr(addr);
     }
-    InetAddr(const std::string& ip,const uint64_t& port)
+    InetAddr(const std::string& ip,const uint64_t& port):_ip(ip),_port(port)
     {
         _addr={};
         _addr.sin_family=AF_INET;
-        inet_pton(AF_INET,_ip.c_str(),&_addr.sin_family);
+        inet_pton(AF_INET,_ip.c_str(),&_addr.sin_addr);
         _addr.sin_port=htons(port);
     }
     InetAddr(uint16_t port):_port(port)

@@ -18,7 +18,7 @@ namespace SocketModule
         virtual std::shared_ptr<Socket> Accept(InetAddr* client)=0;
         virtual void Close()=0;
         virtual int Recv(std::string* out)=0;
-        virtual int send(const std::string& message)=0;
+        virtual int Send(const std::string& message)=0;
         virtual int Connect(const std::string& server_ip,uint16_t port)=0;
         virtual int Fd()=0;
         void BuildTcpSocketMethod(uint16_t port,int backbag=gbacklog)
@@ -76,7 +76,50 @@ namespace SocketModule
             }
             LOG(LogLevel::INFO)<<"LISTEN SUCCESS";
         }
-        
+        std::shared_ptr<Socket>Accept(InetAddr* client)override
+        {
+            struct sockaddr_in peer;
+            socklen_t len=sizeof(peer);
+            int fd=accept(_sockfd,CONV(peer),&len);
+            if(fd<0)
+            {
+                LOG(LogLevel::WARNING)<<"ACCEPT ERROR";
+                return nullptr;
+            }
+            client->SetAddr(peer);
+            return std::make_shared<TcpSocket>(fd);
+        }
+        int Recv(std::string* out)override
+        {
+            char buffer[4096*2];
+            ssize_t n=recv(_sockfd,buffer,sizeof(buffer),0);
+            if(n>0)
+            {
+                buffer[n]=0;
+                *out+=buffer;
+            }
+            return n;
+        }
+        int Send(const std::string& message)override
+        {
+            return send(_sockfd,message.c_str(),message.size(),0);
+        }
+        void Close()override
+        {
+            if(_sockfd>=0)
+            {
+                close(_sockfd);
+            }
+        }
+        int Connect(const std::string& server_ip,uint16_t port)
+        {
+            InetAddr inetaddr(server_ip,port);
+            return connect(_sockfd,inetaddr.NetAddrPtr(),inetaddr.NetAddrLen());
+        }
+        int Fd() override
+        {
+            return _sockfd;
+        }
         private:
         int _sockfd;
     };
