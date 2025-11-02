@@ -12,6 +12,7 @@ class InetAddr
     {
         SetAddr(addr);
     }
+    //IP和端口初始化sockaddr_in
     InetAddr(const std::string& ip,const uint64_t& port):_ip(ip),_port(port)
     {
         _addr={};
@@ -19,6 +20,7 @@ class InetAddr
         inet_pton(AF_INET,_ip.c_str(),&_addr.sin_addr);
         _addr.sin_port=htons(port);
     }
+    //端口初始化,IP任意,一般用于服务端
     InetAddr(uint16_t port):_port(port)
     {
         _addr={};

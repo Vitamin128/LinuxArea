@@ -207,7 +207,7 @@ namespace LogModule
     };
 
     Logger logger;
-    #define LOG(level) logger(level,__FILE__,__LINE__)
-    #define EnableConsoleLogStrategy logger.EnableConsoleLogStrategy()
-    #define EnableFileLogStrategy logger.EnableFileLogStrategy()
+    #define LOG(level) logger(level,__FILE__,__LINE__) //宏定义LOG类型
+    #define EnableConsoleLogStrategy logger.EnableConsoleLogStrategy() //宏定义输出控制台策略
+    #define EnableFileLogStrategy logger.EnableFileLogStrategy() //宏定义输出文件策略
 };

@@ -21,12 +21,19 @@ namespace SocketModule
         virtual int Send(const std::string& message)=0;
         virtual int Connect(const std::string& server_ip,uint16_t port)=0;
         virtual int Fd()=0;
+
+        //构建完整TCP本地服务
         void BuildTcpSocketMethod(uint16_t port,int backbag=gbacklog)
         {
+            //初始化套接字
             SocketOrDie();
+            //构建本地TCP服务
             BindOrDie(port);
+            //设置监听数量
             ListenOrDie(backbag);
         }
+
+        //构建服务端本地TCP服务
         void BuildTcpClientSocketMethod()
         {
             SocketOrDie();
@@ -43,6 +50,8 @@ namespace SocketModule
         TcpSocket(int fd):_sockfd(fd)
         {}
         ~TcpSocket(){}
+
+        //初始化套接字
         void SocketOrDie() override
         {
             _sockfd=socket(AF_INET,SOCK_STREAM,0);
@@ -56,6 +65,7 @@ namespace SocketModule
             LOG(LogLevel::INFO)<<"SOCKET SUCCESS:"<<_sockfd;
         }
 
+        //构建本地TCP服务
         void BindOrDie(uint16_t port)override
         {
             InetAddr locale_t(port);
@@ -67,6 +77,8 @@ namespace SocketModule
             }
             LOG(LogLevel::INFO)<<"BIND SUCCESS";
         }
+
+        //设置监听数量
         void ListenOrDie(int backlog)override
         {
             int n=listen(_sockfd,gbacklog);
@@ -77,6 +89,8 @@ namespace SocketModule
             }
             LOG(LogLevel::INFO)<<"LISTEN SUCCESS";
         }
+
+        //连接客户端
         int Accept(InetAddr* client)override
         {
             struct sockaddr_in peer;
@@ -90,6 +104,8 @@ namespace SocketModule
             client->SetAddr(peer);
             return fd;
         }
+
+        //接收客户端数据
         int Recv(std::string* out)override
         {
             char buffer[4096*2];
@@ -101,10 +117,14 @@ namespace SocketModule
             }
             return n;
         }
+
+        //发送数据给套接字对应的文件
         int Send(const std::string& message)override
         {
             return send(_sockfd,message.c_str(),message.size(),0);
         }
+
+        //关闭套接字
         void Close()override
         {
             if(_sockfd>=0)
@@ -112,11 +132,15 @@ namespace SocketModule
                 close(_sockfd);
             }
         }
+
+        //客户端连接服务端
         int Connect(const std::string& server_ip,uint16_t port)
         {
             InetAddr inetaddr(server_ip,port);
             return connect(_sockfd,inetaddr.NetAddrPtr(),inetaddr.NetAddrLen());
         }
+
+        //返回套接字
         int Fd() override
         {
             return _sockfd;
