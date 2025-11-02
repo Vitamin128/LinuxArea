@@ -7,6 +7,7 @@
 class InetAddr
 {
     public:
+    InetAddr(){}
     InetAddr(struct sockaddr_in& addr)
     {
         SetAddr(addr);

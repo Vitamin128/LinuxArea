@@ -15,7 +15,7 @@ namespace SocketModule
         virtual void SocketOrDie()=0;
         virtual void BindOrDie(uint16_t port)=0;
         virtual void ListenOrDie(int backlog)=0;
-        virtual std::shared_ptr<Socket> Accept(InetAddr* client)=0;
+        virtual int Accept(InetAddr* client)=0;
         virtual void Close()=0;
         virtual int Recv(std::string* out)=0;
         virtual int Send(const std::string& message)=0;
@@ -76,7 +76,7 @@ namespace SocketModule
             }
             LOG(LogLevel::INFO)<<"LISTEN SUCCESS";
         }
-        std::shared_ptr<Socket>Accept(InetAddr* client)override
+        int Accept(InetAddr* client)override
         {
             struct sockaddr_in peer;
             socklen_t len=sizeof(peer);
@@ -84,10 +84,10 @@ namespace SocketModule
             if(fd<0)
             {
                 LOG(LogLevel::WARNING)<<"ACCEPT ERROR";
-                return nullptr;
+                return fd;
             }
             client->SetAddr(peer);
-            return std::make_shared<TcpSocket>(fd);
+            return fd;
         }
         int Recv(std::string* out)override
         {
