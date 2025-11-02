@@ -7,7 +7,8 @@ int main(int argc, char *argv[])
         std::cout << "Usage: " << argv[0] << " port" << std::endl;
         exit(USAGE_ERR);
     }
-    EnableConsoleLogStrategy;
+    EnableFileLogStrategy;
+    // EnableConsoleLogStrategy;
     uint16_t port = std::stoi(argv[1]);
 
     std::unique_ptr<SelectServer> svr = std::make_unique<SelectServer>(port);

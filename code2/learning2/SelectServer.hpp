@@ -151,16 +151,16 @@ public:
     //打印套接字
     void PrintFd()
     {
-        std::cout<<"_fd_array[]:";
+        LOG(LogLevel::INFO)<<"_fd_array[]:";
         for(int i=0;i<size;i++)
         {
             if(_fd_array[i]==defaultfd)
             {
                 continue;
             }
-            std::cout<<_fd_array[i]<<" ";
+            LOG(LogLevel::INFO)<<_fd_array[i]<<" ";
         }
-        std::cout<<"\r\n";
+        LOG(LogLevel::INFO)<<"\r\n";
     }
     //暂停while死循环服务
     void Stop()

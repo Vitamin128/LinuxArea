@@ -3,3 +3,34 @@
 [2025-10-01 10:58:19][INFO][456891][main.cc][8]-222222
 [2025-10-01 10:58:19][INFO][456891][main.cc][9]-333333
 [2025-10-01 10:58:19][INFO][456891][main.cc][10]-444444
+[2025-10-02 22:31:11][INFO][114718][Socket.hpp][65]-SOCKET SUCCESS:3
+[2025-10-02 22:31:11][INFO][114718][Socket.hpp][78]-BIND SUCCESS
+[2025-10-02 22:31:11][INFO][114718][Socket.hpp][90]-LISTEN SUCCESS
+[2025-10-02 22:31:17][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:17][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:4,client is:183.217.155.71:2633
+[2025-10-02 22:31:17][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:33][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:33][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:5,client is:90.151.171.106:28134
+[2025-10-02 22:31:33][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:33][INFO][114718][SelectServer.hpp][139]-CLIENT QUIT....
+[2025-10-02 22:31:33][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:36][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:36][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:6,client is:183.217.155.71:2641
+[2025-10-02 22:31:36][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:38][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:38][INFO][114718][SelectServer.hpp][139]-CLIENT QUIT....
+[2025-10-02 22:31:39][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:39][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:7,client is:90.151.171.106:5984
+[2025-10-02 22:31:39][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:43][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:43][INFO][114718][SelectServer.hpp][139]-CLIENT QUIT....
+[2025-10-02 22:31:43][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:43][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:8,client is:90.151.171.106:5988
+[2025-10-02 22:31:43][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:48][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:48][INFO][114718][SelectServer.hpp][139]-CLIENT QUIT....
+[2025-10-02 22:31:48][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:48][INFO][114718][SelectServer.hpp][103]-GET A NEW LINK,SOCKFD:9,client is:90.151.171.106:21956
+[2025-10-02 22:31:48][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:49][DEBUG][114718][SelectServer.hpp][64]-有事件就绪了....,n:1
+[2025-10-02 22:31:49][INFO][114718][SelectServer.hpp][139]-CLIENT QUIT....
