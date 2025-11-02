@@ -1,11 +1,17 @@
-#include"Log.hpp"
-using namespace LogModule;
-int main()
+#include "SelectServer.hpp"
+
+int main(int argc, char *argv[])
 {
-    // EnableConsoleLogStrategy;
-    EnableFileLogStrategy;
-    LOG(LogLevel::INFO)<<"111111";
-    LOG(LogLevel::INFO)<<"222222";
-    LOG(LogLevel::INFO)<<"333333";
-    LOG(LogLevel::INFO)<<"444444";
+    if (argc != 2)
+    {
+        std::cout << "Usage: " << argv[0] << " port" << std::endl;
+        exit(USAGE_ERR);
+    }
+    EnableConsoleLogStrategy;
+    uint16_t port = std::stoi(argv[1]);
+
+    std::unique_ptr<SelectServer> svr = std::make_unique<SelectServer>(port);
+    svr->Start();
+
+    return 0;
 }

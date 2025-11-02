@@ -11,7 +11,7 @@ namespace SocketModule
     class Socket
     {
         public:
-        virtual ~Socket()=0;
+        virtual ~Socket(){}
         virtual void SocketOrDie()=0;
         virtual void BindOrDie(uint16_t port)=0;
         virtual void ListenOrDie(int backlog)=0;
@@ -31,6 +31,7 @@ namespace SocketModule
         {
             SocketOrDie();
         }
+        // virtual ~Socket(){}
     };
 
     const static int defaultfd=-1;
