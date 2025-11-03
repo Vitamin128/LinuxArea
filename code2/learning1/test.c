@@ -51,7 +51,7 @@ int main() {
             }
         }
 
-        // 💬 检查哪个客户端发来消息
+        // 💬 检查哪个客户端发来消息111
         for (int i = 0; i < FD_SETSIZE; i++) {
             int fd = client_fds[i];
             if (fd > 0 && FD_ISSET(fd, &readfds)) {
