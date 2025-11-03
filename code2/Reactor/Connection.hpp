@@ -2,7 +2,7 @@
 #include"InetAddr.hpp"
 #include<functional>
 class Reactor;
-// class Connection
+class Connection;
 using handler_t =std::function<std::string(std::string&)>;
 
 class Connection
