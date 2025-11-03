@@ -57,7 +57,7 @@ public:
     void Dispatcher(int n)
     {
         LOG(LogLevel::DEBUG)<<"EVERY READY...";
-        for (int i = 0; i < size; i++)
+        for (int i = 0; i < n; i++)
         {
             int sockfd=_revs[i].data.fd;
             uint32_t revent=_revs[i].events;
