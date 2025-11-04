@@ -95,7 +95,7 @@ class Channel:public Connection
         }
         if(!_outbuffer.empty())
         {
-            GetOwner()->EnableReadWrite(_sockfd,true,true);
+            
         }
     }
     void Excepter()override
