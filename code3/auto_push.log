@@ -1,0 +1,10 @@
+/bin/sh: 1: /gch/HaoHao/code3/auto_push: not found
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[master 81f040d] add / to file
+ 1 file changed, 1 insertion(+)
+remote: Powered by [01;33mGITEE.COM [0m[1.1.5]        
+remote: Set trace flag df43679c        
+To gitee.com:gan2729583308/HaoHao.git
+   5c80edf..81f040d  master -> master
