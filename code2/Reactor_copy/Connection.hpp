@@ -1,6 +1,7 @@
 #pragma once
 #include"InetAddr.hpp"
 #include<functional>
+#include"Reactor.hpp"
 class Reactor;
 class Connection;
 using handler_t =std::function<std::string(std::string&)>;
@@ -12,7 +13,7 @@ class Connection
     {
 
     }
-    void SetEvents(uint32_t& events)
+    void SetEvents(const uint32_t& events)
     {
         _events=events;
     }

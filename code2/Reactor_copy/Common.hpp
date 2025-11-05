@@ -12,7 +12,8 @@ enum ExitCode
     CONNECT_ERR,
     FORK_ERR,
     OPEN_ERR,
-    EPOLL_CREATE_ERR
+    EPOLL_CREATE_ERR,
+    ACCEPT_CONTINUE
 };
 
 class NoCopy
