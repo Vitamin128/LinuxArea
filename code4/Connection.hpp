@@ -16,6 +16,22 @@ class Connection
 
     void SetEvent(const uint32_t &events)
     {
+        _events=events;
+    }
+    uint32_t GetEvent()
+    {
+        return _events;
+    }
+    void SetFd(int sockfd)
+    {
+        _sockfd=sockfd;
+    }
+    void GetFd()
+    {
+        return _sockfd;
+    }
+    ~Connection()
+    {
 
     }
     private:
