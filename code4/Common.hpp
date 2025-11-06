@@ -13,7 +13,7 @@ enum ExitCode
     FORK_ERR,
     OPEN_ERR,
     EPOLL_CREATE_ERR,
-    ACCEPT_CTL_ERR
+    EPOLL_CTL_ERR
 };
 
 class NoCopy

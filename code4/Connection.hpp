@@ -26,7 +26,7 @@ class Connection
     {
         _sockfd=sockfd;
     }
-    void GetFd()
+    int GetFd()
     {
         return _sockfd;
     }
@@ -41,4 +41,4 @@ class Connection
     TcpServer* _owner;
     InetAddr _client_addr;
     uint32_t _events;
-}
+};
