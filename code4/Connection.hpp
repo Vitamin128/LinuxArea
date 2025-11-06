@@ -1,0 +1,28 @@
+#pragma once
+#include<iostream>
+#include<string>
+#include"InetAddr.hpp"
+
+class TcpServer;
+
+class Connection
+{
+    public:
+    Connection()
+    {}
+    virtual void Recver()=0;
+    virtual void Sender()=0;
+    virtual void Excepter()=0;
+
+    void SetEvent(const uint32_t &events)
+    {
+
+    }
+    private:
+    int _sockfd;
+    std::string _inbuffer;
+    std::string _outbuffer;
+    TcpServer* _owner;
+    InetAddr _client_addr;
+    uint32_t _events;
+}
