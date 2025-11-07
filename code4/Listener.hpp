@@ -3,7 +3,8 @@
 #include"Socket.hpp"
 #include"Connection.hpp"
 #include"Common.hpp"
-
+#include"InetAddr.hpp"
+#include"Channel.hpp"
 using namespace SocketModule;
 
 class Listener:public Connection
@@ -13,12 +14,29 @@ class Listener:public Connection
     :_port(port),_listensock(std::make_unique<TcpSocket>())
     {
         _listensock->BuildTcpSocketMethod(_port);
-        SetEvent(EPOLLIN);
+        SetEvent(EPOLLIN|EPOLLET);
+        SetNonBlock(_listensock->Fd());
         SetFd(_listensock->Fd());
     }
     ~Listener(){}
     void Recver(){
-        LOG(LogLevel::DEBUG)<<"进入Listener的Recver";
+        InetAddr client;
+        while(true)
+        {
+            int sockfd=_listensock->Accept(&client);
+            if(sockfd==ACCEPT_ERR)
+                break;
+            else if(sockfd==ACCEPT_CONTINUE)
+                continue;
+            else if(sockfd==ACCEPT_DONE)
+                break;
+            else
+            {
+                std::shared_ptr<Connection> conn=std::make_unique<Channel>(sockfd);
+                conn->SetEvent(EPOLLIN|EPOLLET);
+            }
+        }
+        // LOG(LogLevel::DEBUG)<<"进入Listener的Recver";
     }
     void Sender(){}
     void Excepter(){}

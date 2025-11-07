@@ -90,6 +90,9 @@ namespace SocketModule
             LOG(LogLevel::INFO)<<"LISTEN SUCCESS";
         }
 
+        #define ACCEPT_ERR -3
+        #define ACCEPT_DONE -1
+        #define ACCEPT_CONTINUE -2
         //连接客户端
         int Accept(InetAddr* client)override
         {
@@ -98,10 +101,21 @@ namespace SocketModule
             int fd=accept(_sockfd,CONV(peer),&len);
             if(fd<0)
             {
-                LOG(LogLevel::WARNING)<<"ACCEPT ERROR";
-                return fd;
+                if(errno==EAGAIN||errno==EWOULDBLOCK)
+                {
+                    return -1;
+                }
+                else if(errno==EINTR)
+                {
+                    return -2;
+                }
+                else
+                {
+                    LOG(LogLevel::WARNING)<<"ACCEPT ERROR";
+                    return -3;
+                }
             }
-            client->SetAddr(peer);
+            // client->SetAddr(peer);
             return fd;
         }
 

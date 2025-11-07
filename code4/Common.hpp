@@ -26,5 +26,13 @@ class NoCopy
 };
 
 int defaultport=8080;
-
+void SetNonBlock(int fd)
+{
+    int fl=fcntl(fd,F_GETFL);
+    if(fl<0)
+    {
+        return;
+    }
+    fcntl(fd,F_SETFL,fl|O_NONBLOCK);
+}
 #define CONV(addr) ((struct sockaddr* )&addr)

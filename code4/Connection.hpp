@@ -30,6 +30,14 @@ class Connection
     {
         return _sockfd;
     }
+    void SetOwner(TcpServer* owner)
+    {
+        _owner=owner;
+    }
+    TcpServer* GetOwner()
+    {
+        return _owner;
+    }
     ~Connection()
     {
 
