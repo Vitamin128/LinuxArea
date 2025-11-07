@@ -6,7 +6,7 @@
 #include "Epoller.hpp"
 #include "Connection.hpp"
 
-class TcpServer
+class Reactor
 {
     static const int revs_num = 128;
 
@@ -67,7 +67,7 @@ private:
     }
 
 public:
-    TcpServer() : _epoller_ptr(std::make_unique<Epoller>()), isrunning(false)
+    Reactor() : _epoller_ptr(std::make_unique<Epoller>()), isrunning(false)
     {
     }
     void Loop()
@@ -94,9 +94,10 @@ public:
         uint32_t events = conn->GetEvent();
         int sockfd = conn->GetFd();
         _epoller_ptr->AddEvent(sockfd, events);
+        conn->SetOwner(this);
         _connections[sockfd] = conn;
     }
-    ~TcpServer()
+    ~Reactor()
     {
     }
     void Stop()

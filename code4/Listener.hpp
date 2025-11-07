@@ -34,6 +34,7 @@ class Listener:public Connection
             {
                 std::shared_ptr<Connection> conn=std::make_unique<Channel>(sockfd);
                 conn->SetEvent(EPOLLIN|EPOLLET);
+                GetOwner()->AddConnection(conn);
             }
         }
         // LOG(LogLevel::DEBUG)<<"进入Listener的Recver";

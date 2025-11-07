@@ -1,7 +1,7 @@
 #include<iostream>
 #include<string>
 #include"Listener.hpp"
-#include"TcpServer.hpp"
+#include"Reactor.hpp"
 #include"Log.hpp"
 #include"Common.hpp"
 
@@ -22,7 +22,8 @@ int main(int argc,char* argv[])
     uint16_t port=std::stoi(argv[1]);
 
     std::shared_ptr<Connection> conn=std::make_shared<Listener>(port);
-    std::shared_ptr<TcpServer> tsvr=std::make_shared<TcpServer>();
+    std::shared_ptr<Reactor> tsvr=std::make_shared<Reactor>();
+    // tsvr->AddConnection(conn);
     tsvr->AddConnection(conn);
     tsvr->Loop();
     return 0;

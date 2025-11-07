@@ -3,7 +3,7 @@
 #include<string>
 #include"InetAddr.hpp"
 
-class TcpServer;
+class Reactor;
 
 class Connection
 {
@@ -30,11 +30,11 @@ class Connection
     {
         return _sockfd;
     }
-    void SetOwner(TcpServer* owner)
+    void SetOwner(Reactor* owner)
     {
         _owner=owner;
     }
-    TcpServer* GetOwner()
+    Reactor* GetOwner()
     {
         return _owner;
     }
@@ -46,7 +46,7 @@ class Connection
     int _sockfd;
     std::string _inbuffer;
     std::string _outbuffer;
-    TcpServer* _owner;
+    Reactor* _owner;
     InetAddr _client_addr;
     uint32_t _events;
 };
