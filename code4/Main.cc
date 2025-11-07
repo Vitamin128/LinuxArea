@@ -24,6 +24,6 @@ int main(int argc,char* argv[])
     std::shared_ptr<Connection> conn=std::make_shared<Listener>(port);
     std::shared_ptr<TcpServer> tsvr=std::make_shared<TcpServer>();
     tsvr->AddConnection(conn);
-    tsvr->Start();
+    tsvr->Loop();
     return 0;
 }
