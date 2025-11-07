@@ -5,6 +5,7 @@
 #include"Common.hpp"
 #include"InetAddr.hpp"
 #include"Channel.hpp"
+#include"Reactor.hpp"
 using namespace SocketModule;
 
 class Listener:public Connection
