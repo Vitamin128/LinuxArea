@@ -17,10 +17,10 @@ class Listener:public Connection
         _listensock->BuildTcpSocketMethod(_port);
         SetEvent(EPOLLIN|EPOLLET);
         SetNonBlock(_listensock->Fd());
-        SetFd(_listensock->Fd());
     }
     ~Listener(){}
-    void Recver(){
+    void Recver()override
+    {
         InetAddr client;
         while(true)
         {
@@ -33,8 +33,12 @@ class Listener:public Connection
                 break;
             else
             {
-                std::shared_ptr<Connection> conn=std::make_unique<Channel>(sockfd);
+                std::shared_ptr<Connection> conn=std::make_unique<Channel>(sockfd,client);
                 conn->SetEvent(EPOLLIN|EPOLLET);
+                if(_handler !=nullptr)
+                {
+                    conn->RegisterHandler(_handler);
+                }
                 GetOwner()->AddConnection(conn);
             }
         }
@@ -42,6 +46,10 @@ class Listener:public Connection
     }
     void Sender(){}
     void Excepter(){}
+    int GetSockFd()
+    {
+        return _listensock->Fd();
+    }
     private:
     int _port;
     std::unique_ptr<Socket>_listensock;

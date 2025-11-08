@@ -21,12 +21,12 @@ class Epoller
         }
         LOG(LogLevel::INFO)<<"CREATE EPOLL SUCCESS"<<_epfd;
     }
-    void AddEvent(int sockfd,uint32_t events)
+    void ModEventHelper(int sockfd,uint32_t events,int oper)
     {
         epoll_event ev;
         ev.events=events;
         ev.data.fd=sockfd;
-        int n=epoll_ctl(_epfd,EPOLL_CTL_ADD,sockfd,&ev);
+        int n=epoll_ctl(_epfd,oper,sockfd,&ev);
         if(n<0)
         {
             LOG(LogLevel::ERROR)<<"EPOLL_CTL ERROR";
@@ -34,16 +34,32 @@ class Epoller
         }
         LOG(LogLevel::INFO)<<"EPOLL_CTL SUCCESS"<<_epfd;
     }
-    void DelEvent()
-    {}
-    void Modevent()
-    {}
+    void AddEvent(int sockfd,uint32_t events)
+    {
+        ModEventHelper(sockfd,events,EPOLL_CTL_ADD);
+    }
+    void DelEvent(int sockfd)
+    {
+        epoll_ctl(_epfd,EPOLL_CTL_DEL,sockfd,nullptr);
+    }
+    void Modevent(int sockfd,uint32_t events)
+    {
+        ModEventHelper(sockfd,events,EPOLL_CTL_ADD);
+    }
     int WaitEvent(epoll_event revs[],int maxnum,int timeout)
     {
         int n=epoll_wait(_epfd,revs,maxnum,timeout);
         if(n<0)
         {
             LOG(LogLevel::ERROR)<<"EPOLL_WAIT ERROR";
+        }
+        else if(n==0)
+        {
+            LOG(LogLevel::WARNING)<<"EPOLL_WAIT TIMEOUT";
+        }
+        else
+        {
+            
         }
         return n;
     }

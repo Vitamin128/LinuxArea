@@ -2,18 +2,20 @@
 #include<iostream>
 #include<string>
 #include"InetAddr.hpp"
-
+#include<functional>
 class Reactor;
+
+using handler_t=std::function<std::string(std::string&)>;
 
 class Connection
 {
     public:
-    Connection()
+    Connection():_events(0),_owner(nullptr)
     {}
     virtual void Recver()=0;
     virtual void Sender()=0;
     virtual void Excepter()=0;
-
+    virtual int GetSockFd()=0;
     void SetEvent(const uint32_t &events)
     {
         _events=events;
@@ -21,14 +23,6 @@ class Connection
     uint32_t GetEvent()
     {
         return _events;
-    }
-    void SetFd(int sockfd)
-    {
-        _sockfd=sockfd;
-    }
-    int GetFd()
-    {
-        return _sockfd;
     }
     void SetOwner(Reactor* owner)
     {
@@ -42,11 +36,12 @@ class Connection
     {
 
     }
+    void RegisterHandler(handler_t handler)
+    {
+        _handler=handler;
+    }
+    handler_t _handler;
     private:
-    int _sockfd;
-    std::string _inbuffer;
-    std::string _outbuffer;
     Reactor* _owner;
-    InetAddr _client_addr;
     uint32_t _events;
 };
