@@ -3,6 +3,7 @@
 #include<string>
 #include"InetAddr.hpp"
 #include<functional>
+#include"Log.hpp"
 class Reactor;
 
 using handler_t=std::function<std::string(std::string&)>;

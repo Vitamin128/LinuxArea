@@ -2,12 +2,15 @@
 #include<iostream>
 #include<string>
 #include"Connection.hpp"
+#include "Log.hpp"
+// #include <log.hpp>
 
+using namespace LogModule;
 #define SIZE 1024
 class Channel:public Connection
 {
     public:
-    Channel(int sockfd,InetAddr client_addr):_sockfd(sockfd),_client_addr(client_addr)
+    Channel(int sockfd,const InetAddr& client_addr):_sockfd(sockfd),_client_addr(client_addr)
     {
         SetNonBlock(sockfd);
     }
@@ -46,12 +49,13 @@ class Channel:public Connection
                 
             }
         }
-        LOG(LogLevel::DEBUG)<<"CHANNEL:INBUFFER:\n"<<inbuffer;
-        if(!inbuffer.size())
+        // LOG(LogLevel::FATAL)<<"LISTEN ERROR";
+        LOG(LogLevel::DEBUG) << "CHANNEL:INBUFFER:\n" << inbuffer;
+        if(!inbuffer.empty())
         {
             outbuffer+=_handler(inbuffer);
         }
-        if(!outbuffer.size())
+        if(!outbuffer.empty())
         {
             Sender();
         }
@@ -88,11 +92,19 @@ class Channel:public Connection
                 
             }
         }
+        if (!outbuffer.empty())
+        {
+            GetOwner()->EnableReadWrite(_sockfd,true,true);
+        }
+        else
+        {
+            GetOwner()->EnableReadWrite(_sockfd,true,false);
+        }
         
     }
     void Excepter() override
     {
-
+        GetOwner()->DelConnection(_sockfd);
     }
     int GetSockFd() override
     {

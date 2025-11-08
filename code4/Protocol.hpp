@@ -42,6 +42,10 @@ class Request
         }
         return ret;
     }
+    ~Request(){};
+    int X(){return _x;};
+    int Y(){return _y;};
+    int Oper(){return _oper;};
     private:
     int _x;
     int _y;
