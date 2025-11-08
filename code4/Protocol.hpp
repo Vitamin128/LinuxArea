@@ -136,7 +136,7 @@ class Protocol
         return true;
     }
 
-    //
+    //将package反序列化为resquest,再转化成response,在序列化成Json字符串,再形成报文返回
     std::string Excute(std::string& package)
     {
         LOG(LogLevel::DEBUG)<<"进入到PROTOCOL EXECUTE BEGIN";
@@ -158,5 +158,7 @@ class Protocol
     ~Protocol()
     {}
     private:
+
+    //这个_func已经使用Cal构建过了,处理request,并返回response
     func_t _func;
 };

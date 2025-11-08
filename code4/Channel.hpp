@@ -12,22 +12,30 @@ class Channel:public Connection
     public:
     Channel(int sockfd,const InetAddr& client_addr):_sockfd(sockfd),_client_addr(client_addr)
     {
+        //将这个套接字设置为非阻塞
         SetNonBlock(sockfd);
     }
+
+    
     void Recver() override
     {
         char buffer[SIZE];
         while (true)
         {
             buffer[0]=0;
+
+            //接收对应Channel中的_sockfd的套接字数据,并写入到inbuffer中
             ssize_t n=recv(_sockfd,buffer,SIZE-1,0);
             if(n>0)
             {
                 buffer[n]=0;
                 inbuffer+=buffer;
+                LOG(LogLevel::INFO)<<"执行Recver";
             }
+            //对端关闭
             else if(n==0)
             {
+                //删除所属的Reactor监听对应的套接字
                 Excepter();
                 return;
             }
@@ -43,14 +51,18 @@ class Channel:public Connection
                 }
                 else
                 {
+                    //删除所属的Reactor监听对应的套接字
                     Excepter();
                     return;
                 }
                 
             }
         }
+
         // LOG(LogLevel::FATAL)<<"LISTEN ERROR";
         LOG(LogLevel::DEBUG) << "CHANNEL:INBUFFER:\n" << inbuffer;
+
+        //处理Channel的输入
         if(!inbuffer.empty())
         {
             outbuffer+=_handler(inbuffer);
