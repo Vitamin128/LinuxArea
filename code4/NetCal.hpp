@@ -6,6 +6,7 @@
 class Cal
 {
 public:
+    //将request的计算以Response的形式返回
     Response Execute(Request &req)
     {
         Response resp(0, 0);

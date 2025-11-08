@@ -25,6 +25,7 @@ int main(int argc,char* argv[])
     
     std::shared_ptr<Connection> conn=std::make_shared<Listener>(port);
 
+    
     conn->RegisterHandler([&protocol](std::string &inbuffer)->std::string{
         LOG(LogLevel::DEBUG)<<"进入到匿名函数中...";
         std::string response_str;

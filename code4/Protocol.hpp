@@ -106,11 +106,13 @@ class Protocol
     Protocol(){}
     Protocol(func_t func):_func(func)
     {}
+    //把一个 JSON 字符串封装成带长度头的自定义协议方便 TCP 接收端正确拆包
     std::string Encode(const std::string& jsonstr)
     {
         std::string len=std::to_string(jsonstr.size());
         return len+sep+jsonstr+sep;
     }
+    //buffer中将一个报文的数据取出添加到package,并且在buffer中删除
     bool Decode(std::string& buffer,std::string* package)
     {
         LOG(LogLevel::DEBUG)<<"ENTER IN PROTOCOL DECODE";
@@ -133,6 +135,8 @@ class Protocol
         buffer.erase(0,target_len);
         return true;
     }
+
+    //
     std::string Excute(std::string& package)
     {
         LOG(LogLevel::DEBUG)<<"进入到PROTOCOL EXECUTE BEGIN";
