@@ -33,12 +33,18 @@ class Listener:public Connection
                 break;
             else
             {
+                //构建一个Channel
                 std::shared_ptr<Connection> conn=std::make_unique<Channel>(sockfd,client);
+
+                //设置Channel的事件
                 conn->SetEvent(EPOLLIN|EPOLLET);
                 if(_handler !=nullptr)
                 {
+                    //将_listensock的_handler函数指针赋值给Channel,让Channel处理inbuffer返回计算结果Json格式的response报文
+
                     conn->RegisterHandler(_handler);
                 }
+                //让所属的Reactor调用方法来田间新的Channel
                 GetOwner()->AddConnection(conn);
             }
         }
