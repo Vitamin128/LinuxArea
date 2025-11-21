@@ -98,3 +98,9 @@ remote: Powered by [01;33mGITEE.COM [0m[1.1.23]
 remote: Set trace flag ce442d89        
 To gitee.com:gan2729583308/HaoHao.git
    30886b5..67f7648  master -> master
+[master fd35f29] add / to file
+ 1 file changed, 1 insertion(+)
+remote: Powered by [01;33mGITEE.COM [0m[1.1.23]        
+remote: Set trace flag 01431bad        
+To gitee.com:gan2729583308/HaoHao.git
+   c9a6724..fd35f29  master -> master
