@@ -3,23 +3,62 @@
 #include <cstring>
 #include<iostream>
 #include <netinet/in.h>
-#include <sys/socket.h>
+#include<memory>
+// class B;
+// class A
+// {
+//     public:
+//     std::shared_ptr<B> ptr_b;
+//     void print_addr()
+//     {
+//         std::cout<<"A:"<<this<<std::endl;
+//     }
+// };
+// class B
+// {
+//     public:
+//     std::weak_ptr<A> ptr_a;
+//     void print_addr()
+//     {
+//         std::cout<<"B:"<<this<<std::endl;
+//     }
+//     void UseAPtr()
+//     {
+//         if(auto it=ptr_a.lock())
+//         {
+//             std::cout<<it.use_count()<<std::endl;
+//         }
+//         else {
 
-const int MAX_EVENTS=100;
-const int BUFFER_SIZE=1024;
-const int SERVER_PORT=8888;
+//         }
+//     }
+// };
+// void serup_listener()
+// {
+//     std::shared_ptr<A>a_ptr=std::make_shared<A>();
+//     std::shared_ptr<B>b_ptr=std::make_shared<B>();
+//     a_ptr->print_addr();
+//     b_ptr->print_addr();
 
-int serup_listener()
+
+//     std::cout<<a_ptr.use_count()<<std::endl;
+//     std::cout<<b_ptr.use_count()<<std::endl;
+
+
+//     a_ptr->ptr_b=b_ptr;
+//     b_ptr->ptr_a=a_ptr;
+
+
+//     std::cout<<a_ptr.use_count()<<std::endl;
+//     std::cout<<b_ptr.use_count()<<std::endl;
+
+//     b_ptr->UseAPtr();
+// }
+void Test1()
 {
-    int listen_fd=socket(AF_INET,SOCK_STREAM,0);
-    if(listen_fd<0)
-    {
-        perror("socket error");
-        return -1;
-    }
-    int opt=1;
-    setsockopt(listen_fd,SOL_SOCKET,SO_REUSEADDR,&opt,sizeof(opt));
-
-    struct sockaddr_in server_addr;
-    memset(&server_addr,0,sizeof(server_addr));
+    
+}
+int main()
+{
+    // serup_listener();
 }
