@@ -1,8 +1,17 @@
+cmake_minimum_required(VERSION 3.0)
+
 project(TestCMakeTools)
+set(CMAKE_CXX_STANDARD 11)
 
 
-add_executable(main main.cc)
+# set_target_properties(main PROPERTIES RUNTIME_OUTPUT_DIRECTORY "/bin")
 
+# set(files;sub.cc;main.cc;add.cc)
+aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR};SRC_LIST)
+add_executable(main ${SRC_LIST})
+set_target_properties(main PROPERTIES RUNTIME_OUTPUT_DIRECTORY "/bin")
+# aux_source_directory(${CMAKE_CURRENT_BINARY_DIR},SRC_LIST)
+# set(EXECUTABLE_OUTPUT_PATH,/bin)
 include(CTest)
 
 add_test(
