@@ -82,21 +82,21 @@
 //     // }
 // }
 
-void func()
-{
-    std::cout<<"Hello,World"<<std::endl;
-}
-class s
-{
-    void print()
-    {
-        std::cout<<"Hello,World"<<std::endl;
-    }
-};
-void func1(void(f)())
-{
-    f();
-}
+// void func()
+// {
+//     std::cout<<"Hello,World"<<std::endl;
+// }
+// class s
+// {
+//     void print()
+//     {
+//         std::cout<<"Hello,World"<<std::endl;
+//     }
+// };
+// void func1(void(f)())
+// {
+//     f();
+// }
 int main()
 {
     // serup_listener();
@@ -109,15 +109,17 @@ int main()
     // s S1;
     // auto iter=[](){return;};
     // func1(iter);
-    std::cout<<"Hello,World1"<<std::endl;
-    std::cout<<"Hello,World2"<<std::endl;
-    std::cout<<"Hello,World3"<<std::endl;
-    std::cout<<"Hello,World4"<<std::endl;
-    std::cout<<"Hello,World5"<<std::endl;
-    std::cout<<"Hello,World6"<<std::endl;
-    std::cout<<"Hello,World7"<<std::endl;
-    std::cout<<"Hello,World8"<<std::endl;
-    return 0;
+    // std::cout<<"Hello,World1"<<std::endl;
+    // std::cout<<"Hello,World2"<<std::endl;
+    // std::cout<<"Hello,World3"<<std::endl;
+    // std::cout<<"Hello,World4"<<std::endl;
+    // std::cout<<"Hello,World5"<<std::endl;
+    // std::cout<<"Hello,World6"<<std::endl;
+    // std::cout<<"Hello,World7"<<std::endl;
+    // std::cout<<"Hello,World8"<<std::endl;
+    // return 0;
     // void(*f)()=func;
     // f();
+
+    
 }
