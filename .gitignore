@@ -1,2 +1,4 @@
 ...
 *.exe
+
+/gch/HaoHao/cmake/cmake_tool/build/
