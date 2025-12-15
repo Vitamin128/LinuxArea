@@ -1,16 +1,16 @@
-// #include<iostream>
-// #include"func.hpp"
-
-#include <memory>
-#include <iostream>
+#include<iostream>
+#include"mymath.h"
 
 int main()
 {
-    std::shared_ptr<int> ptr=std::make_shared<int>(50);
-    std::cout<<*ptr<<std::endl;
-    std::cout<<"Hello Mother Fucker"<<std::endl;
-    std::cout<<"Chandler and Monica"<<std::endl;
-    std::cout<<"that is her problem"<<std::endl;
-    std::cout<<"no way"<<std::endl;
+    int x=10;
+    int y=5;
+
+    int sum=add_static(x, y);
+    std::cout<<x<<"+"<<y<<"="<<sum<<std::endl;
+
+    
+    int product=multiply_dynamic(x, y);
+    std::cout<<x<<"*"<<y<<"="<<product<<std::endl;
     return 0;
 }
