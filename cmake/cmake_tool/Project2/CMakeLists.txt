@@ -18,6 +18,14 @@ target_compile_definitions(app PRIVATE DEMO_VERSION)
 
 set_target_properties(app PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin_output")
 
+get_target_property(MATH_LIB_DIR app RUNTIME_OUTPUT_DIRECTORY)
+
+message(STATUS "Math lib is being built to:${MATH_LIB_DIR}")
+
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp" VERSION_STRING)
+
+message(STATUS "/src/main.cpp:${VERSION_STRING}" )
+
 install(TARGETS app RUNTIME DESTINATION bin)
 
 install(FILES lib/math.hpp DESTINATION include)
