@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/main.dir/main.cc.o -o main  -Wl,-rpath,/gch/HaoHao/cmake/cmake_tool/build/src libmy_static_lib.a libmy_shared_lib.so 

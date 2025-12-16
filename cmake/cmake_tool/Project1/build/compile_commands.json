@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/build/src",
+  "command": "/usr/bin/c++   -fPIC -o CMakeFiles/mymath_obj.dir/mymath.cpp.o -c /gch/HaoHao/cmake/cmake_tool/src/mymath.cpp",
+  "file": "/gch/HaoHao/cmake/cmake_tool/src/mymath.cpp",
+  "output": "src/CMakeFiles/mymath_obj.dir/mymath.cpp.o"
+},
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/build/src",
+  "command": "/usr/bin/c++  -I/gch/HaoHao/cmake/cmake_tool/src  -o CMakeFiles/main.dir/main.cc.o -c /gch/HaoHao/cmake/cmake_tool/src/main.cc",
+  "file": "/gch/HaoHao/cmake/cmake_tool/src/main.cc",
+  "output": "src/CMakeFiles/main.dir/main.cc.o"
+}
+]
