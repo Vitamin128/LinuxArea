@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/Project2/build",
+  "command": "/usr/bin/c++ -DDEMO_VERSION -I/gch/HaoHao/cmake/cmake_tool/Project2/lib  -o CMakeFiles/app.dir/src/main.cpp.o -c /gch/HaoHao/cmake/cmake_tool/Project2/src/main.cpp",
+  "file": "/gch/HaoHao/cmake/cmake_tool/Project2/src/main.cpp",
+  "output": "CMakeFiles/app.dir/src/main.cpp.o"
+},
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/Project2/build/lib",
+  "command": "/usr/bin/c++  -I/gch/HaoHao/cmake/cmake_tool/Project2/lib -Wall -Wextra -o CMakeFiles/math_lib.dir/math.cpp.o -c /gch/HaoHao/cmake/cmake_tool/Project2/lib/math.cpp",
+  "file": "/gch/HaoHao/cmake/cmake_tool/Project2/lib/math.cpp",
+  "output": "lib/CMakeFiles/math_lib.dir/math.cpp.o"
+}
+]
