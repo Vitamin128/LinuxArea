@@ -38,7 +38,7 @@ install(EXPORT MyMathTargets
 include(CMakePackageConfigHelpers)
 
 configure_package_config_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/Config.cmake.in
+    ${CMAKE_CURRENT_SOURCE_DIR}/Config.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/MyMathTargets.cmake
     INSTALL_DESTINATION "lib/cmake/MyMath"
 )
