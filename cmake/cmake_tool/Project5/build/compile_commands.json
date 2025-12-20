@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/Project5/build",
+  "command": "/usr/bin/c++  -I/gch/HaoHao/cmake/cmake_tool/Project5/MathLib/include  -o CMakeFiles/MyCalculator.dir/main.cpp.o -c /gch/HaoHao/cmake/cmake_tool/Project5/main.cpp",
+  "file": "/gch/HaoHao/cmake/cmake_tool/Project5/main.cpp",
+  "output": "CMakeFiles/MyCalculator.dir/main.cpp.o"
+},
+{
+  "directory": "/gch/HaoHao/cmake/cmake_tool/Project5/build/MathLib",
+  "command": "/usr/bin/c++  -I/gch/HaoHao/cmake/cmake_tool/Project5/MathLib/include  -o CMakeFiles/MyStaticMath.dir/src/SimpleMath.cpp.o -c /gch/HaoHao/cmake/cmake_tool/Project5/MathLib/src/SimpleMath.cpp",
+  "file": "/gch/HaoHao/cmake/cmake_tool/Project5/MathLib/src/SimpleMath.cpp",
+  "output": "MathLib/CMakeFiles/MyStaticMath.dir/src/SimpleMath.cpp.o"
+}
+]

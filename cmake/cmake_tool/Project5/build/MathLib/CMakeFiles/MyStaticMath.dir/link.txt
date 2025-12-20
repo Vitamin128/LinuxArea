@@ -1,0 +1,2 @@
+/usr/bin/ar qc libMyStaticMath.a CMakeFiles/MyStaticMath.dir/src/SimpleMath.cpp.o
+/usr/bin/ranlib libMyStaticMath.a

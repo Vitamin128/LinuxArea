@@ -1,0 +1,6 @@
+/gch/HaoHao/cmake/cmake_tool/Project5/build/CMakeFiles/MyCalculator.dir
+/gch/HaoHao/cmake/cmake_tool/Project5/build/CMakeFiles/edit_cache.dir
+/gch/HaoHao/cmake/cmake_tool/Project5/build/CMakeFiles/rebuild_cache.dir
+/gch/HaoHao/cmake/cmake_tool/Project5/build/MathLib/CMakeFiles/MyStaticMath.dir
+/gch/HaoHao/cmake/cmake_tool/Project5/build/MathLib/CMakeFiles/edit_cache.dir
+/gch/HaoHao/cmake/cmake_tool/Project5/build/MathLib/CMakeFiles/rebuild_cache.dir
