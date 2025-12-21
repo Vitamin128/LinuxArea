@@ -1,0 +1,3 @@
+/gch/HaoHao/cmake/cmake_tool/Test/build/CMakeFiles/MyApp.dir
+/gch/HaoHao/cmake/cmake_tool/Test/build/CMakeFiles/edit_cache.dir
+/gch/HaoHao/cmake/cmake_tool/Test/build/CMakeFiles/rebuild_cache.dir

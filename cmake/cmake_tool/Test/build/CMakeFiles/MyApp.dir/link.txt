@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/MyApp.dir/test.cc.o -o MyApp  /usr/local/lib/libMyStaticMath.a 
