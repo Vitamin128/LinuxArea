@@ -8,5 +8,6 @@ int main()
     std::cout<<"Sub:"<<math.subtract(50.2, 32.6)<<std::endl;
     std::cout<<"Multiply:"<<math.multiply(50.2, 32.6)<<std::endl;
     std::cout<<"Divide:"<<math.divide(50.2, 32.6)<<std::endl;
-
+    std::cout<<"hello,world"<<std::endl;
+    std::cout<<"dasdsadsa"<<std::endl;
 }
