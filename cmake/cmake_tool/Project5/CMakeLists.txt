@@ -6,6 +6,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(MathLib)
 
-add_executable(MyCalculator main.cpp)
+add_executable(MyCalculator main.cpp)//
 
 target_link_libraries(MyCalculator PRIVATE MyStaticMath)
