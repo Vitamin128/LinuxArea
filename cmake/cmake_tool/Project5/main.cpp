@@ -11,7 +11,7 @@ int main()
 
     std::cout<<"Add:"<<calc.add(a,b)<<std::endl;
     std::cout<<"Sub:"<<calc.divide(a,b)<<std::endl;
-    std::cout<<"Mul:"<<calc.multiply(a,b)<<std::endl;
+    std::cout<<"Mul:"<<calc.multiply(a,b)<<std::endl;//
     std::cout<<"Div:"<<calc.subtract(a,b)<<std::endl;
     return 0;
 }
