@@ -3,14 +3,17 @@
 #include <cstdio>
 #include <cstring>
 #include <functional>
+#include <future>
 #include<iostream>
 #include <iterator>
 #include <netinet/in.h>
 #include<memory>
 #include <ostream>
+#include <thread>
 #include <vector>
 #include<math.h>
 #include<algorithm>
+#include<unistd.h>
 // class B;
 // class A
 // {
@@ -97,29 +100,24 @@
 // {
 //     f();
 // }
+void func(std::promise<int> num)
+{
+    num.set_value(100);
+    sleep(5);
+
+}
+
 int main()
 {
-    // serup_listener();
-    // Test1();
-    // S object;
-    // std::function<void()> func=[&object](){object.print();};
-    // func();
-    // std::function<void()>f1=func;
-    // f1();
-    // s S1;
-    // auto iter=[](){return;};
-    // func1(iter);
-    // std::cout<<"Hello,World1"<<std::endl;
-    // std::cout<<"Hello,World2"<<std::endl;
-    // std::cout<<"Hello,World3"<<std::endl;
-    // std::cout<<"Hello,World4"<<std::endl;
-    // std::cout<<"Hello,World5"<<std::endl;
-    // std::cout<<"Hello,World6"<<std::endl;
-    // std::cout<<"Hello,World7"<<std::endl;
-    // std::cout<<"Hello,World8"<<std::endl;
-    // return 0;
-    // void(*f)()=func;
-    // f();
+    
+    std::promise<int>num1;
 
+    std::future<int>num=num1.get_future();
+
+    std::thread t1(func,std::move(num1));
+    // sleep(5);
+
+    t1.join();
+    std::cout<<num.get()<<std::endl;
     
 }
