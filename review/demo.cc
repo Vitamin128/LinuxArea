@@ -1,123 +1,75 @@
-#include <any>
 #include <asm-generic/socket.h>
 #include <cstdio>
-#include <cstring>
-#include <functional>
-#include <future>
+#include <cstdlib>
+#include<sys/epoll.h>
 #include<iostream>
-#include <iterator>
-#include <netinet/in.h>
-#include<memory>
-#include <ostream>
-#include <thread>
-#include <vector>
-#include<math.h>
-#include<algorithm>
+#include<sys/socket.h>
+#include<netinet/in.h>
 #include<unistd.h>
-// class B;
-// class A
-// {
-//     public:
-//     std::shared_ptr<B> ptr_b;
-//     void print_addr()
-//     {
-//         std::cout<<"A:"<<this<<std::endl;
-//     }
-// };
-// class B
-// {
-//     public:
-//     std::weak_ptr<A> ptr_a;
-//     void print_addr()
-//     {
-//         std::cout<<"B:"<<this<<std::endl;
-//     }
-//     void UseAPtr()
-//     {
-//         if(auto it=ptr_a.lock())
-//         {
-//             std::cout<<it.use_count()<<std::endl;
-//         }
-//         else {
-
-//         }
-//     }
-// };
-// void serup_listener()
-// {
-//     std::shared_ptr<A>a_ptr=std::make_shared<A>();
-//     std::shared_ptr<B>b_ptr=std::make_shared<B>();
-//     a_ptr->print_addr();
-//     b_ptr->print_addr();
-
-
-//     std::cout<<a_ptr.use_count()<<std::endl;
-//     std::cout<<b_ptr.use_count()<<std::endl;
-
-
-//     a_ptr->ptr_b=b_ptr;
-//     b_ptr->ptr_a=a_ptr;
-
-
-//     std::cout<<a_ptr.use_count()<<std::endl;
-//     std::cout<<b_ptr.use_count()<<std::endl;
-
-//     b_ptr->UseAPtr();
-// }
-// class S
-// {
-//     public:
-//     void print()
-//     {
-//         std::cout<<"Hello,World"<<std::endl;
-//     }
-// };
-// void Test1()
-// {
-//     int nums=100;
-//     auto iter=[&nums](int a,int b){return nums+a+b;};
-//     std::cout<<iter(100, 200)<<std::endl;
-//     // std::vector<int>nums({5,9,2,4,3,8,1,2,3});
-//     // sort(nums.begin(),nums.end(),[](int a,int b){ return a<b; });
-//     // for(int i=0;i<nums.size();i++)
-//     // {
-//     //     std::cout<<nums[i]<<std::endl;
-//     // }
-// }
-
-// void func()
-// {
-//     std::cout<<"Hello,World"<<std::endl;
-// }
-// class s
-// {
-//     void print()
-//     {
-//         std::cout<<"Hello,World"<<std::endl;
-//     }
-// };
-// void func1(void(f)())
-// {
-//     f();
-// }
-void func(std::promise<int> num)
-{
-    num.set_value(100);
-    sleep(5);
-
-}
-
+#include<cstring>
 int main()
 {
-    
-    std::promise<int>num1;
+    int server_fd=socket(AF_INET,SOCK_STREAM,0);
+    if(server_fd==-1)
+    {
+        std::cerr<<"无法创建套接字"<<std::endl;
+        return -1;
+    }
 
-    std::future<int>num=num1.get_future();
+    int opt=1;
+    setsockopt(server_fd,SOL_SOCKET,SO_REUSEADDR, &opt, sizeof(opt));
 
-    std::thread t1(func,std::move(num1));
-    // sleep(5);
+    sockaddr_in address{};
+    address.sin_family=AF_INET;
+    address.sin_addr.s_addr=INADDR_ANY;
+    address.sin_port=htonl(8080);
 
-    t1.join();
-    std::cout<<num.get()<<std::endl;
-    
+    if(bind(server_fd,reinterpret_cast<const sockaddr*>(&address),sizeof(address))<0)
+    {
+        std::cerr<<"绑定失败"<<std::endl;
+        close(server_fd);
+        return -1;
+    }
+
+    if(listen(server_fd,3)<0)
+    {
+        std::cerr<<"监听失败"<<std::endl;
+        close(server_fd);
+        return -1;
+    }
+
+
+    int epfd=epoll_create(1);
+    if(epfd==-1)
+    {
+        perror("epoll_create error");
+        exit(1);
+    }
+
+    struct epoll_event ev;
+    ev.events=EPOLLIN;
+    ev.data.fd=server_fd;
+
+    epoll_ctl(epfd,EPOLL_CTL_ADD,server_fd,&ev);
+    struct epoll_event events[1024];
+
+    while(true)
+    {
+        int nfds=epoll_wait(epfd,events,1024,-1);
+        for(int i=0;i<nfds;++i)
+        {
+            if(events[i].data.fd==server_fd)
+            {
+                int client_fd=accept(server_fd)
+            }
+            else if()
+            {
+
+            }
+            else {
+            
+            }
+        }
+    }
 }
+
