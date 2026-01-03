@@ -1,6 +1,7 @@
 #include <asm-generic/socket.h>
 #include <cstdio>
 #include <cstdlib>
+#include <limits>
 #include <memory>
 #include<sys/epoll.h>
 #include<iostream>
@@ -87,29 +88,122 @@
 //     }
 // };
 
-int main()
-{
-    // personnovirtual p1;
-    // person p2;
-    // std::cout<<sizeof(personnovirtual)<<std::endl;
-    // std::cout<<sizeof(person)<<std::endl;
-    // std::cout<<sizeof(p1)<<std::endl;
-    // std::cout<<sizeof(p2)<<std::endl;
-    int num1=10;
-    int num2=20;
+// class person
+// {
+//     public:
+//     virtual void say()
+//     {
+//         std::cout<<"I am person"<<std::endl;
+//     }
+// };
 
-    static int num3=30;
-    static int num4=40;
+// class people:public person
+// {
+//     public:
+//     void say()
+//     {
+//         std::cout<<"I am people"<<std::endl;
+//     }
+// };
 
-    int* num5=new int(50);
-    int* num6=new int(60);
+// class student:public people
+// {
+//     public:
+//     void say()
+//     {
+//         std::cout<<"I am student"<<std::endl;
+//     }
+// };
 
-    std::cout<<&num1<<std::endl;
-    std::cout<<&num2<<std::endl;
-    std::cout<<&num3<<std::endl;
-    std::cout<<&num4<<std::endl;
-    std::cout<<num5<<std::endl;
-    std::cout<<num6<<std::endl;
+// class objectB;
+// class objectA
+// {
+//     public:
+//     std::shared_ptr<objectB>ptr2;
 
-    
+// };
+// class objectB
+// {
+//     public:
+//     std::shared_ptr<objectA> ptr1;
+// };
+// class person
+// {
+//     public:
+//     virtual void take()
+//     {
+//         // std::cout<<str1<<std::endl;
+//     }
+//     // std::string str1="person";
+// };
+// class student
+// {
+//     public:
+//     void take()
+//     {
+//         std::cout<<str2<<std::endl;
+//     }
+//     std::string str2="student";
+// };
+// class ganchuhao:public student
+// {
+//     public:
+//     void take()
+//     {
+//         std::cout<<str3<<std::endl;
+//     }
+//     std::string str3="ganchuhao";
+// };
+// static int num1=100;
+// int main()
+// {
+//     // std::vector<int>v1;
+//     // v1.push_back(10);
+//     // v1.push_back(10);
+//     // v1.push_back(10);
+//     // v1.push_back(10);
+//     // v1.push_back(10);
+//     // v1.push_back(10);
+//     // std::cout<<v1.size()<<std::endl;
+//     // std::cout<<v1.capacity()<<std::endl;
+//     // num1=500;
+//     // std::cout<<num1<<std::endl;
+//     int num1=50;
+//     int& num2=num1;
+//     int* num3=&num2;
+//     std::cout<<"num1:"<<&num1<<std::endl;
+//     std::cout<<"num2:"<<&num2<<std::endl;
+//     std::cout<<"num3:"<<num3<<std::endl;
+//     std::cout<<"&num3:"<<&num3<<std::endl;
+//     std::cout<<"ptr:"<<sizeof(int*)<<std::endl;
+
+// }
+// #include <iostream>
+// void func(int arr[])
+// {
+//     std::cout<<sizeof(arr[2])<<std::endl;
+// }
+int main() {
+    // int a = 10;
+    // int b = 20;
+    // const int* ptr1=&a;
+    // int* const ptr2=&b;
+    // int* ptr3;
+    // std::cout<<ptr3<<std::endl;
+    // std::cout<<ptr1<<std::endl;
+    // std::cout<<ptr2<<std::endl;
+    // std::cout<<sizeof(double)<<std::endl;
+    // std::cout<<sizeof(float)<<std::endl;
+    // float f1=20.01;
+    // double f2=f1;
+    // int num1=f1;
+    // std::cout<<f1<<std::endl;
+    // std::cout<<f2<<std::endl;
+    // std::cout<<num1<<std::endl;
+    // int arr[]={10,25,36,15,24,28};
+    // char chararr[]={'A','B','G','F','H','Y'};
+    // std::cout<<sizeof(arr)<<std::endl;
+    // std::cout<<sizeof(chararr)<<std::endl;
+    // func(arr);
+    // return 0;
 }
