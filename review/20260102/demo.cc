@@ -1,8 +1,10 @@
 #include <asm-generic/socket.h>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <limits>
 #include <memory>
+#include <ostream>
 #include<sys/epoll.h>
 #include<iostream>
 #include<sys/socket.h>
@@ -10,6 +12,7 @@
 #include<unistd.h>
 #include<cstring>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 #include<map>
 // int main()
@@ -183,27 +186,151 @@
 // {
 //     std::cout<<sizeof(arr[2])<<std::endl;
 // }
-int main() {
-    // int a = 10;
-    // int b = 20;
-    // const int* ptr1=&a;
-    // int* const ptr2=&b;
-    // int* ptr3;
-    // std::cout<<ptr3<<std::endl;
-    // std::cout<<ptr1<<std::endl;
-    // std::cout<<ptr2<<std::endl;
-    // std::cout<<sizeof(double)<<std::endl;
-    // std::cout<<sizeof(float)<<std::endl;
-    // float f1=20.01;
-    // double f2=f1;
-    // int num1=f1;
-    // std::cout<<f1<<std::endl;
-    // std::cout<<f2<<std::endl;
-    // std::cout<<num1<<std::endl;
-    // int arr[]={10,25,36,15,24,28};
-    // char chararr[]={'A','B','G','F','H','Y'};
-    // std::cout<<sizeof(arr)<<std::endl;
-    // std::cout<<sizeof(chararr)<<std::endl;
-    // func(arr);
-    // return 0;
+// int main() {
+//     // int a = 10;
+//     // int b = 20;
+//     // const int* ptr1=&a;
+//     // int* const ptr2=&b;
+//     // int* ptr3;
+//     // std::cout<<ptr3<<std::endl;
+//     // std::cout<<ptr1<<std::endl;
+//     // std::cout<<ptr2<<std::endl;
+//     // std::cout<<sizeof(double)<<std::endl;
+//     // std::cout<<sizeof(float)<<std::endl;
+//     // float f1=20.01;
+//     // double f2=f1;
+//     // int num1=f1;
+//     // std::cout<<f1<<std::endl;
+//     // std::cout<<f2<<std::endl;
+//     // std::cout<<num1<<std::endl;
+//     // int arr[]={10,25,36,15,24,28};
+//     // char chararr[]={'A','B','G','F','H','Y'};
+//     // std::cout<<sizeof(arr)<<std::endl;
+//     // std::cout<<sizeof(chararr)<<std::endl;
+//     // func(arr);
+//     // return 0;
+//     // int&&num=100;
+
+//     // int num1=num;
+//     // std::cout<<&num<<std::endl;
+//     // std::cout<<&num1<<std::endl;
+//     // std::string str1("aefadgdsg");
+//     // for(auto it:str1)
+//     // {
+//     //     std::cout<<it<<std::endl;
+//     // }
+// }
+// template<class T>
+// class Unique_ptr
+// {
+//     public:
+//     explicit Unique_ptr(T* val)
+//     {
+//         ptr=val;
+//     }
+//     T& operator*()
+//     {
+//         return *ptr;
+//     }
+//     T* operator->()
+//     {
+//         return ptr;
+//     }
+//     Unique_ptr(Unique_ptr<T>&object)=delete;
+//     Unique_ptr<T>& operator=(Unique_ptr<T>&object)=delete;
+//     Unique_ptr<T>& operator=(Unique_ptr<T>&& object)
+//     {
+//         if(this==&object)
+//         {
+//             std::cout<<"不能自己给自己赋值"<<std::endl;
+//             return *this;
+//         }
+//         if(ptr!=nullptr)
+//         {
+//             delete ptr;
+//         }
+    
+//         ptr=object.ptr;
+//         object.ptr=nullptr;
+//         return *this;
+//     }
+//     Unique_ptr(Unique_ptr<T>&& object)
+//     {
+//         ptr=object.ptr;
+//         object.ptr=nullptr;
+//     }
+//     ~Unique_ptr()
+//     {
+//         if(ptr!=nullptr)
+//         {
+//             delete ptr;
+//         }
+//     }
+//     private:
+//     T* ptr=nullptr;   
+// };
+
+// void func(Unique_ptr<int>obj)
+// {
+//     std::cout<<*obj<<std::endl;
+// }
+// double add(double num1,double num2)
+// {
+//     std::cout<<"双精度浮点型计算"<<std::endl;
+//     return 0;
+// }
+
+// int add(int num1,int num2)
+// {
+//     std::cout<<"整形计算"<<std::endl;
+//     return 0;
+
+// }
+// int main()
+// {
+//     // int* NUM=new int(50);
+//     // Unique_ptr<int>NUM=new int(50);
+//     // Unique_ptr<int>NUM1=std::move(NUM);
+//     // std::cout<<*NUM1<<std::endl;
+//     // Unique_ptr<int>NUM2=NUM1;
+//     // Unique_ptr<std::string>p1=new std::string("2154124");
+//     // std::cout<<p1->c_str()<<std::endl;
+
+//     // int* numptr=new int(50);
+//     // std::cout<<*numptr<<std::endl;
+
+//     // // func(numptr);
+
+//     // std::cout<<numptr<<std::endl;
+//     // std::cout<<*numptr<<std::endl;
+//     // add(10,10);
+//     // add(10.2,10.1);
+// }
+class person
+{
+    public:
+    void live()
+    {
+        std::cout<<"I am living"<<std::endl;
+    }
+};
+class student:public person
+{
+    public:
+    void live()
+    {
+        std::cout<<"I am living"<<std::endl;
+    }
+    void study()
+    {
+        std::cout<<"I am studying"<<std::endl;
+    }
+};
+
+int main()
+{
+    person* p1=new student();
+    student* s1=static_cast<student*>(p1);
+    
+    s1->study();
 }
