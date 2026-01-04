@@ -4,11 +4,13 @@
 #include <cstdlib>
 #include <limits>
 #include <memory>
+#include <mutex>
 #include <ostream>
 #include<sys/epoll.h>
 #include<iostream>
 #include<sys/socket.h>
 #include<netinet/in.h>
+#include <thread>
 #include<unistd.h>
 #include<cstring>
 #include <unordered_map>
@@ -326,14 +328,65 @@
 //         std::cout<<"I am studying"<<std::endl;
 //     }
 // };
-inline void hello()
+// inline void hello()
+// {
+//     std::cout<<"hello,world"<<std::endl;
+// }
+// class body
+// {
+//     public:
+//     long long num1;
+//     char ch1;
+//     char ch2;
+//     long long num2;
+// };
+// int num1=10;
+// std::mutex tex;
+// void func1()
+// {
+//     std::lock_guard<std::mutex>lock(tex);
+//     int num=10;
+//     while(num--)
+//     {
+//         std::cout<<"当前线程的ID:"<<std::this_thread::get_id()<<std::endl;
+//         num1++;
+//         sleep(1);
+//     }
+// }
+#include<boost/version.hpp>
+void func4()
 {
-    std::cout<<"hello,world"<<std::endl;
+    std::cout<<"func4()"<<std::endl;
+}
+void func3()
+{
+    std::cout<<"func3()"<<std::endl;
+    func4();
+}
+void func2()
+{
+    std::cout<<"func2()"<<std::endl;
+    func3();
+}
+void func1()
+{
+    std::cout<<"func1()"<<std::endl;
+    func2();
 }
 int main()
 {
-    for(int i=0;i<10;i++)
-    {
-        hello();
-    }
+    // int num=10;
+    // auto it=[&](int num1,int num2)->int{return num+num1+num2;};
+
+    // std::cout<<it(100,200)<<std::endl;
+    // std::thread t1(func1);
+    // std::thread t2(func1);
+    // t1.join();
+    // std::cout<<"清除该线程:"<<t1.get_id()<<std::endl;
+    // t2.join();
+    // std::cout<<"清除该线程:"<<t2.get_id()<<std::endl;
+    // std::cout<<sizeof(body)<<std::endl;
+
+    // std::cout<<"boost版本:"<<BOOST_VERSION<<std::endl;
+    func1();
 }
