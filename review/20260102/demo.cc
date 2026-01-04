@@ -306,31 +306,34 @@
 //     // add(10,10);
 //     // add(10.2,10.1);
 // }
-class person
+// class person
+// {
+//     public:
+//     void live()
+//     {
+//         std::cout<<"I am living"<<std::endl;
+//     }
+// };
+// class student:public person
+// {
+//     public:
+//     void live()
+//     {
+//         std::cout<<"I am living"<<std::endl;
+//     }
+//     void study()
+//     {
+//         std::cout<<"I am studying"<<std::endl;
+//     }
+// };
+inline void hello()
 {
-    public:
-    void live()
-    {
-        std::cout<<"I am living"<<std::endl;
-    }
-};
-class student:public person
-{
-    public:
-    void live()
-    {
-        std::cout<<"I am living"<<std::endl;
-    }
-    void study()
-    {
-        std::cout<<"I am studying"<<std::endl;
-    }
-};
-
+    std::cout<<"hello,world"<<std::endl;
+}
 int main()
 {
-    person* p1=new student();
-    student* s1=static_cast<student*>(p1);
-    
-    s1->study();
+    for(int i=0;i<10;i++)
+    {
+        hello();
+    }
 }
