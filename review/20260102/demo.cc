@@ -353,26 +353,26 @@
 //         sleep(1);
 //     }
 // }
-#include<boost/version.hpp>
-void func4()
-{
-    std::cout<<"func4()"<<std::endl;
-}
-void func3()
-{
-    std::cout<<"func3()"<<std::endl;
-    func4();
-}
-void func2()
-{
-    std::cout<<"func2()"<<std::endl;
-    func3();
-}
-void func1()
-{
-    std::cout<<"func1()"<<std::endl;
-    func2();
-}
+// #include<boost/version.hpp>
+// void func4()
+// {
+//     std::cout<<"func4()"<<std::endl;
+// }
+// void func3()
+// {
+//     std::cout<<"func3()"<<std::endl;
+//     func4();
+// }
+// void func2()
+// {
+//     std::cout<<"func2()"<<std::endl;
+//     func3();
+// }
+// void func1()
+// {
+//     std::cout<<"func1()"<<std::endl;
+//     func2();
+// }
 int main()
 {
     // int num=10;
@@ -388,5 +388,7 @@ int main()
     // std::cout<<sizeof(body)<<std::endl;
 
     // std::cout<<"boost版本:"<<BOOST_VERSION<<std::endl;
-    func1();
+    // func1();
+    int epfd=epoll_create(2);
+    std::cout<<epfd<<std::endl;
 }
