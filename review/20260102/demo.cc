@@ -1,11 +1,15 @@
+#include <algorithm>
 #include <asm-generic/socket.h>
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
+#include <ctime>
+#include <functional>
 #include <limits>
 #include <memory>
 #include <mutex>
 #include <ostream>
+#include <string>
 #include<sys/epoll.h>
 #include<iostream>
 #include<sys/socket.h>
@@ -399,11 +403,130 @@
 //     int num1;
 //     char ch; 
 // };
+// int main()
+// {
+//     // std::vector<int>nums({20,30,50,60,10,90});
+//     // for(auto it=nums.begin();it!=nums.end();it++)
+//     // {
+//     //     std::cout<<it.base()<<std::endl;
+//     // }
+//     // std::vector<int>array({20,50,30,80,60,40,50,20});
+//     // std::sort(array.begin(),array.end(),[](int num1,int num2)->bool{
+//     //     return num1<num2;
+//     // });
+//     // for(auto item:array)
+//     // {
+//     //     std::cout<<item<<std::endl;
+//     // }
+//     // int num=10;
+//     // int&& num1=num;
+//     // int&& num1=std::forward<int>(num);
+//     // std::cout<<num1<<std::endl;
+
+//     // std::function<typename Signature>
+//     // int num=10;
+//     // std::function<int(int,int)>func=[&num](int num1,int num2)->int{
+//         // return num1+num2+num;
+//     // };
+//     // std::cout<<func(10,20)<<std::endl;
+//     std::vector<int>num1({20,50,60,10,20});
+//     auto it=num1.end()+10000000;
+//     std::cout<<*it<<std::endl;
+
+// }
+// #include <iostream>
+// #include <sys/select.h>
+// #include <vector>
+
+// void printFdSet(fd_set* set) {
+//     // FD_SETSIZE 在 Linux 下通常定义为 1024
+//     int limit = FD_SETSIZE; 
+//     std::cout << "当前系统 FD_SETSIZE 大小: " << limit << " bits" << std::endl;
+//     std::cout << "------------------------------------------------------" << std::endl;
+
+//     // 我们倒着打印或者正着打印都可以，为了符合人类阅读习惯（低位在右），
+//     // 或者是内存习惯（低位在左），这里我们用最直观的顺序：从第0位到第1023位
+//     for (int i = 0; i < limit; ++i) {
+//         // 核心宏：FD_ISSET 检查第 i 位是不是 1
+//         if (FD_ISSET(i, set)) {
+//             std::cout << "1"; // 这一位被置位了
+//         } else {
+//             std::cout << "0"; // 这一位是空的
+//         }
+
+//         // 格式化输出：每 64 位换一行，方便看
+//         if ((i + 1) % 64 == 0) {
+//             std::cout << "  <-- 到第 " << (i + 1) << " 位" << std::endl;
+//         }
+//     }
+// }
+// class obj
+// {
+//     private:
+//     virtual void func1()
+//     {
+//         std::cout<<"hello,world"<<std::endl;
+//     }
+//     virtual void func2()
+//     {
+//         std::cout<<"HELLO,WORLD"<<std::endl;
+//     }
+//     private:
+//     int num1;
+//     double num2;
+//     char num3;
+// };
+// int main() {
+//     // std::cout<<sizeof(obj)<<std::endl;
+//     // fd_set my_set;
+
+//     // // 1. 清空集合 (所有位全变成 0)
+//     // FD_ZERO(&my_set);
+
+//     // // 2. 模拟点亮几个灯泡
+//     // // 假设我们关心 fd=1, fd=5, fd=100
+//     // FD_SET(1, &my_set);   
+//     // FD_SET(5, &my_set);
+//     // FD_SET(100, &my_set);
+
+//     // std::cout << "展示 fd_set 的内部位图结构：" << std::endl;
+//     // printFdSet(&my_set);
+
+//     // return 0;
+//     // double num;
+//     // std::cout<<sizeof(num)<<std::endl;
+// }
+
+class Student
+{
+    private:
+    void secretReason()
+    {
+        std::cout<<name<<":因为偷懒没写作业"<<std::endl;
+    }
+    public:
+    Student(std::string stu1)
+    {
+        name=stu1;
+    }
+    void seeOtherStudent(Student* stu1)
+    {
+        stu1->secretReason();
+    }
+
+    std::string name;
+};
+
 int main()
 {
-    std::vector<int>nums({20,30,50,60,10,90});
-    for(auto it=nums.begin();it!=nums.end();it++)
-    {
-        std::cout<<it.base()<<std::endl;
-    }
+    // Student s1("甘初豪");
+    // Student s2("褪色者");
+    // s1.seeOtherStudent(&s2);
+    // std::shared_ptr<int>ptr=std::make_shared<int>(100);
+    // std::cout<<ptr.get()<<std::endl;
+    // // std::cout<<ptr.unique()<<std::endl;
+    // std::cout<<ptr.use_count()<<std::endl;
+    std::vector<int>nums({2,6,8,5,9,4,2,2,6});
+    auto it=nums.begin()+100000;
+    std::cout<<*it<<std::endl;
 }
