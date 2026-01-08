@@ -516,7 +516,6 @@ class Student
 
     std::string name;
 };
-
 int main()
 {
     // Student s1("甘初豪");
@@ -526,7 +525,7 @@ int main()
     // std::cout<<ptr.get()<<std::endl;
     // // std::cout<<ptr.unique()<<std::endl;
     // std::cout<<ptr.use_count()<<std::endl;
-    std::vector<int>nums({2,6,8,5,9,4,2,2,6});
-    auto it=nums.begin()+100000;
-    std::cout<<*it<<std::endl;
+    // std::vector<int>nums({2,6,8,5,9,4,2,2,6});
+    // auto it=nums.begin()+100000;
+    // std::cout<<*it<<std::endl;
 }
