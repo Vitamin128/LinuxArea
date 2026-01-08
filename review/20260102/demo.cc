@@ -394,11 +394,11 @@
 // }
 
 
-struct obj
-{
-    int num1;
-    char ch; 
-};
+// struct obj
+// {
+//     int num1;
+//     char ch; 
+// };
 int main()
 {
     std::vector<int>nums({20,30,50,60,10,90});
