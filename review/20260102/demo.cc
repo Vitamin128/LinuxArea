@@ -373,22 +373,37 @@
 //     std::cout<<"func1()"<<std::endl;
 //     func2();
 // }
+// int main()
+// {
+//     // int num=10;
+//     // auto it=[&](int num1,int num2)->int{return num+num1+num2;};
+
+//     // std::cout<<it(100,200)<<std::endl;
+//     // std::thread t1(func1);
+//     // std::thread t2(func1);
+//     // t1.join();
+//     // std::cout<<"清除该线程:"<<t1.get_id()<<std::endl;
+//     // t2.join();
+//     // std::cout<<"清除该线程:"<<t2.get_id()<<std::endl;
+//     // std::cout<<sizeof(body)<<std::endl;
+
+//     // std::cout<<"boost版本:"<<BOOST_VERSION<<std::endl;
+//     // func1();
+//     // int epfd=epoll_create(2);
+//     // std::cout<<epfd<<std::endl;
+// }
+
+
+struct obj
+{
+    int num1;
+    char ch; 
+};
 int main()
 {
-    // int num=10;
-    // auto it=[&](int num1,int num2)->int{return num+num1+num2;};
-
-    // std::cout<<it(100,200)<<std::endl;
-    // std::thread t1(func1);
-    // std::thread t2(func1);
-    // t1.join();
-    // std::cout<<"清除该线程:"<<t1.get_id()<<std::endl;
-    // t2.join();
-    // std::cout<<"清除该线程:"<<t2.get_id()<<std::endl;
-    // std::cout<<sizeof(body)<<std::endl;
-
-    // std::cout<<"boost版本:"<<BOOST_VERSION<<std::endl;
-    // func1();
-    int epfd=epoll_create(2);
-    std::cout<<epfd<<std::endl;
+    std::vector<int>nums({20,30,50,60,10,90});
+    for(auto it=nums.begin();it!=nums.end();it++)
+    {
+        std::cout<<it.base()<<std::endl;
+    }
 }
