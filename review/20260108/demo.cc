@@ -11,7 +11,7 @@
 // };
 
 // class cat: public animal
-// {
+// {111212
 //     public:
 //     void speak()
 //     {
