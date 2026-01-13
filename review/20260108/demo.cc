@@ -7,7 +7,7 @@
 // class animal
 // {
 //     public:
-//     virtual void speak()=0;
+//     virtual void speak()=0;2121
 // };
 
 // class cat: public animal
