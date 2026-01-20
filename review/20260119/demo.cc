@@ -1,31 +1,26 @@
 #include<iostream>
 #include<map>
 #include<unordered_map>
+#include<thread>
+#include<future>
+#include<chrono>
+void task(std::promise<int>prom)
+{
+	std::this_thread::sleep_for(std::chrono::seconds(2));
+	int result=10+20;
+	std::cout<<"子线程计算完成,设置promise的值..."<<std::endl;
+	prom.set_value(10);
+}
 int main()
 {
-	std::map<int,int>hash1;
-	std::unordered_map<int, int>hash2;
-	hash1[2]=6;
-	hash1[5]=1;
-	hash1[8]=9;
-	hash1[1]=10;
-	hash1[3]=5;
+	std::promise<int>prom;
+	std::future<int>fut=prom.get_future();
+	// std::thread t(task,prom);
 
-	hash2[9]=20;
-	hash2[5]=30;
-	hash2[4]=40;
-	hash2[20]=10;
-	hash2[15]=30;
-
-	for(auto item:hash1)
-	{
-		std::cout<<item.first<<":"<<item.second<<std::endl;
-	}
-
-	for(auto item:hash2)
-	{
-		std::cout<<item.first<<":"<<item.second<<std::endl;
-	}
-
-
+	std::thread t(task,std::move(prom));
+	std::cout<<"主线程等待结果中..."<<std::endl;
+	int val=fut.get();
+	std::cout<<"主线程拿到结果:"<<val<<std::endl;
+	t.join();
+	return 0;
 }
