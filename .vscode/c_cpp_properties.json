@@ -3,7 +3,7 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/**"
+                "/gch/HaoHao/review/20260123/demo.cc"
             ],
             "defines": [
                 "_DEBUG",
