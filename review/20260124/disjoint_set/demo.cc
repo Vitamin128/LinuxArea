@@ -94,3 +94,10 @@ class UnionFindSet
     vector<int>_ufs;
     map<T,int>_mp;
 };
+
+int main()
+{
+    vector<string>nums({"dsadsa","dasdsasd","fegrr","hrhtt"});
+    UnionFindSet<string>Set1(nums);
+    Set1.
+}
