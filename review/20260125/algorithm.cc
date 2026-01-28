@@ -23,7 +23,7 @@ public:
         return f[n];
     }
 };
-class Solution {
+class Solution8 {
 public:
     vector<int> rotateElements(vector<int>& nums, int k) {
         if(k==0||nums.size()==1)
@@ -130,6 +130,6 @@ public:
                 ret=i;
             }
         }
-        return ret;
+        return ret;///
     }
 };
