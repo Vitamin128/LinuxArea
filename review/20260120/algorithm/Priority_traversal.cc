@@ -9,7 +9,7 @@ public:
     {
         vector<int>addX({-1,1,0,0});
         vector<int>addY({0,0,1,-1});
-        while(!list1.empty())
+        while(!list1.empty())//215451
         {
             int sz=list1.size();
             for(int i=0;i<sz;i++)
