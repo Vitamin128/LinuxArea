@@ -10,7 +10,7 @@ class UnionFindSet
     {
         while(_ufs[index]>=0)
         {
-            index=_ufs[index];
+            index=_ufs[index];//
         }
         return index;
     }

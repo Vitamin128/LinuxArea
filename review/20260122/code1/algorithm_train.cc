@@ -16,7 +16,7 @@ public:
         Arr[1][0]=1;
         for(int i=1;i<=m;i++)
         {
-            for(int j=1;j<=n;j++)
+            for(int j=1;j<=n;j++)//
             {
                 Arr[i][j]=Arr[i-1][j]+Arr[i][j-1];
             }

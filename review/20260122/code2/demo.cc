@@ -8,7 +8,7 @@
 // 是否为有向图
 #define DIRECTED true
 typedef char VertexType;
-typedef int ArcWeight;
+typedef int ArcWeight;//
 
 // 边表结点
 typedef struct ArcNode {

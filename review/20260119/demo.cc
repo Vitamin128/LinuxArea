@@ -5,10 +5,10 @@
 #include<future>
 #include<chrono>
 void task(std::promise<int>prom)
-{
+{//12122331
 	std::this_thread::sleep_for(std::chrono::seconds(2));
 	int result=10+20;
-	std::cout<<"子线程计算完成,设置promise的值..."<<std::endl;
+	std::cout<<"子线程计算完成,设置promise的值..."<<std::endl;//151514
 	prom.set_value(10);
 }
 int main()

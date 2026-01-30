@@ -1,5 +1,7 @@
 #include<vector>
 #include<iostream>
+#include<cmath>
+#include<string>
 using namespace std;
 class Solution9 {
 public:

@@ -10,7 +10,7 @@ public:
         while(num)
         {
             ret+=num%10;
-            num=num/10;
+            num=num/10;//
         }
         return ret;
     }
