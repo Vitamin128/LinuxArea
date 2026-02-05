@@ -36,7 +36,7 @@ public:
         cout << arr1[i] << " ";
     }
     cout << endl;
-    return max(arr0[nums.size() - 2], arr1[nums.size() - 1]);////////
+    return max(arr0[nums.size() - 2], arr1[nums.size() - 1]);////////12121
   }
 };
 int main()
