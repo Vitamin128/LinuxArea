@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <functional>
 #include<vector>
 #include<climits>
@@ -120,42 +121,47 @@ public:
     };
     W krusakl(self& minTree)
     {
-        int n=graphnodes.size();
+        //初始化minTree
         minTree.graphnodes=graphnodes;
         minTree.graphedges=graphedges;
+        int n=graphnodes.size();
         minTree.edgemapping.resize(n);
         for(int i=0;i<n;i++)
         {
             minTree.edgemapping[i].resize(n,MAX_W);
         }
+
+        //初始化minEdgeHeap
         priority_queue<Edge,vector<Edge>,greater<Edge>>minEdgeHeap;
-        for(int i=0;i<n;i++)
+        for(int i=0;i<edgemapping.size();i++)
         {
-            for(int j=0;j<n;j++)
+            for(int j=0;j<edgemapping[i].size();j++)
             {
-                if(i<j&&edgemapping[i][j]!=MAX_W)
-                {
-                    minEdgeHeap.emplace(i,j,edgemapping[i][j]);
-                }
+                if(edgemapping[i][j]!=MAX_W)
+                minEdgeHeap.emplace(i,j,edgemapping[i][j]);//emplace用来构造元素
             }
         }
+
+        //开始遍历
         int sz=0;
         W total=W();
-        UnionFindSet<T>ufs(graphnodes);
-        while(!minEdgeHeap.empty()&&sz<n-1)
+        // vector<vector<int>>visited(n,vector<int>(n,0));不通过visited来判断是否遍历
+        UnionFindSet<T>array(graphnodes);
+        while(minEdgeHeap.size()&&sz<n-1)
         {
-            Edge minEdge=minEdgeHeap.top();
+            int left=minEdgeHeap.top()._srci;
+            int right=minEdgeHeap.top()._dsti;
+            W weight=minEdgeHeap.top()._weight;
             minEdgeHeap.pop();
-            T& src=graphnodes[minEdge._srci];
-            T& dst=graphnodes[minEdge._dsti];
-            W& weight=minEdge._weight;
-            if(!ufs.inSet(src, dst))
+            if(array.inSet(graphnodes[left], graphnodes[right]))
             {
-                minTree.Addedge(src, dst,weight);
-                ufs.unionSet(src, dst);
-                total+=weight;
-                sz++;
+                continue;
             }
+            minTree.edgemapping[left][right]=weight;
+            minTree.edgemapping[right][left]=weight;
+            array.unionSet(graphnodes[left], graphnodes[right]);
+            total+=weight;
+            sz++;
         }
         if(sz==n-1)
         {
