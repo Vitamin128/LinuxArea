@@ -52,3 +52,45 @@ public:
         return s.substr(begin, maxLen);////1552141
     }
 };
+class Solution {
+public:
+    string word1;
+    bool exist(vector<vector<char>>& board, string word) {
+        
+        word1=word;
+        for(int i=0;i<board.size();i++)
+        {
+            for(int j=0;j<board[0].size();j++)
+            {
+                if(board[i][j]==word[0])
+                {
+                    if(dfs(board,i,j,0))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    bool dfs(vector<vector<char>>&board,int row,int line,int index)
+    {
+        if(index==word1.size())
+        {
+            return true;
+        }
+        if(row<0||row>=board.size()||line<0||line>=board[0].size()||board[row][line]!=word1[index])
+        {
+            return false;
+        }
+
+        char temp=board[row][line];
+        board[row][line]='0';
+
+        bool ret= dfs(board,row+1,line,index+1)||dfs(board,row,line+1,index+1)||dfs(board,row,line-1,index+1)||dfs(board,row-1,line,index+1);
+
+        board[row][line]=temp;
+
+        return ret;
+    }
+};
