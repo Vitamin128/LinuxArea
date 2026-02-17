@@ -1,3 +1,4 @@
+#include <algorithm>
 #include<vector>
 #include<unordered_map>
 using namespace std;
@@ -25,6 +26,13 @@ public:
         return ret;
     }
 };
+#include<iostream>
 int main()
-{//151515652752752752752
+{
+    // vector<int>nums({2,6,8,4,1,2,5,6,3,8});
+    // auto[maxit,minit]=minmax_element(nums.begin(),nums.end());
+    // std::cout<<*maxit<<*minit<<std::endl;
+    vector<unordered_map<int,int>>hash(10);
+    hash[0][1]=2;
+    std::cout<<hash[0][1]<<std::endl;
 }
