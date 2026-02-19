@@ -11,7 +11,7 @@ public:
             for(int j=0;j<=i;j++)
             {
                 if(j==i)
-                {
+                {//15415415120212
                     dp[i][j]=1;
                 }
                 else if(j+1==i&&s[j]==s[i])
