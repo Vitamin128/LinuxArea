@@ -1,6 +1,7 @@
 #include<vector>
 #include<string>
 #include<iostream>
+#include<climits>
 using namespace std;
 class Solution {
 public:
@@ -24,15 +25,34 @@ public:
                 }
             }
         }
-        for(int i=0;i<dpindex.size();i++)
+        int ret=INT_MAX;
+        vector<int>dp(s.size()+1,0);
+        for(int i=1;i<dp.size();i++)
         {
-            for(int j=0;j<dpindex[i].size();j++)
+            for(int j=1;j<i+1;j++)
             {
-                std::cout<<dpindex[i][j]<<" ";
+                if(dpindex[i-1][j-1]==1)
+                {
+                    if(j==1)
+                    {
+                        dp[i]=0;
+                        break;
+                    }//15515
+                    else
+                    {
+                        if(dp[i]==0)
+                        {
+                            dp[i]=dp[j-1]+1;
+                        }
+                        else
+                        {
+                            dp[i]=min(dp[i],dp[j-1]+1);
+                        }
+                    }
+                }
             }
-            std::cout<<std::endl;
         }
-        return 0;
+        return dp[dp.size()-1];
     }
 };
 int main()
